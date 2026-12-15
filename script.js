@@ -200,6 +200,17 @@
     if (!reduceMotion) celebrate(r.left + r.width / 2, r.top + r.height / 2);
   });
 
+  /* Close the letter: × button, "Close letter" button or the Esc key */
+  function closeNote() {
+    if (!envelope.classList.contains('is-open')) return;
+    envelope.classList.remove('is-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    openBtn.focus({ preventScroll: true });
+    envelope.scrollIntoView({ block: 'center' });
+  }
+  $$('[data-close-note]').forEach((button) => button.addEventListener('click', closeNote));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNote(); });
+
   function celebrate(x, y) {
     const colors = ['#0f7c8c', '#3fb4ae', '#e5604d', '#f0a93b'];
     for (let i = 0; i < 44; i++) {
