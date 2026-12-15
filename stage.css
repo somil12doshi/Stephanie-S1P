@@ -1,0 +1,129 @@
+/* =====================================================
+   3D hero stage and the root canal finale
+   (loaded after styles.css so it can build on it)
+   ===================================================== */
+
+/* ---------- Hero: portrait coin, orbiting instruments, chair behind ---------- */
+.stage { --S: clamp(210px, 20.5vw, 290px); --tilt: -64deg; --roll: -9deg; position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; justify-self: center; perspective: 1100px; perspective-origin: 50% 38%; }
+.scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.stage__chair { position: absolute; inset: 34% -12% -2% 24%; transform: translateZ(-240px); animation: chairIn 1.4s .5s cubic-bezier(.16,1,.3,1) both; }
+.operatory { animation: none; max-width: none; }
+
+.coin { position: absolute; left: 40%; top: 40%; translate: -50% -50%; width: var(--S); height: var(--S); transform-style: preserve-3d; transform: translateZ(70px); animation: coinIn 1.9s .2s cubic-bezier(.2,.9,.25,1) both; }
+.coin::before { content: ''; position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(circle, rgba(158,230,216,.4), transparent 65%); transform: translateZ(-40px); }
+.coin__edge { position: absolute; inset: 0; border-radius: 50%; transform: translateZ(calc(var(--i) * -3.5px)); background: conic-gradient(#e4f4f2, #4f7f89, #f6fbfb, #3d6c76, #e4f4f2); }
+.coin__face { position: absolute; inset: 0; border-radius: 50%; padding: 7px; overflow: hidden; backface-visibility: hidden;
+  background: conic-gradient(from 20deg, #fbfdfd, #8fa4ab, #eef4f5, #6f868e, #dfe9eb, #9db1b7, #fbfdfd); box-shadow: 0 0 70px 6px rgba(158,230,216,.35); }
+.coin__face img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.coin__sheen { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at var(--sx, 32%) var(--sy, 24%), rgba(255,255,255,.5), transparent 46%); pointer-events: none; }
+
+.orbit { position: absolute; left: 40%; top: 40%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(70px) rotateX(var(--tilt)) rotateZ(var(--roll)); }
+.orbit__spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: spin 28s linear infinite; }
+.orbit__item { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 36deg)) translateZ(calc(var(--S) * .86)); }
+/* each instrument undoes the ring's spin and tilt, so it always faces the viewer */
+.bb { position: absolute; left: 0; top: 0; display: block; width: var(--w, 26px); height: var(--h, 104px); translate: -50% -50%; transform: rotateY(calc(var(--i) * -36deg)) rotateZ(calc(var(--roll) * -1)) rotateX(calc(var(--tilt) * -1)); animation: face 28s linear infinite; }
+.bb svg { display: block; width: 100%; height: 100%; overflow: visible; rotate: 18deg; filter: drop-shadow(6px 10px 6px rgba(0,0,0,.5)); }
+.bb svg.is-tooth { rotate: 0deg; fill: #fff; stroke: var(--mint); stroke-width: 3; }
+
+@keyframes spin { to { transform: rotateY(360deg); } }
+@keyframes face { from { transform: rotateY(calc(var(--i) * -36deg)) rotateZ(calc(var(--roll) * -1)) rotateX(calc(var(--tilt) * -1)); } to { transform: rotateY(calc(var(--i) * -36deg - 360deg)) rotateZ(calc(var(--roll) * -1)) rotateX(calc(var(--tilt) * -1)); } }
+@keyframes coinIn { from { transform: translateZ(-420px) rotateY(-230deg) scale(.4); } to { transform: translateZ(70px); } }
+@keyframes chairIn { from { opacity: 0; transform: translateZ(-240px) translateY(50px); } to { opacity: 1; transform: translateZ(-240px); } }
+
+/* ---------- Note: nudge towards the finale ---------- */
+.note__more { display: none; position: relative; z-index: 1; margin: 44px auto 0; padding: 13px 26px; border-radius: 99px; background: var(--ink); color: var(--white); text-decoration: none; font-weight: 800; box-shadow: 0 5px 0 #04181e, 0 18px 30px -10px rgba(8,42,51,.5); transition: transform .3s; }
+.js .note__more { display: table; }
+.note__more:hover { transform: translateY(-3px); }
+.note__more span { display: inline-block; animation: bob 2s ease-in-out infinite; }
+
+/* ---------- Finale ---------- */
+.finale { display: none; position: relative; height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); background: #06222a; }
+.js .finale { display: block; }
+.finale.is-done { height: calc(100vh - var(--nav-h) + 300vh); height: calc(100svh - var(--nav-h) + 300svh); }
+.finale__stage { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); overflow: hidden; color: var(--white);
+  background: radial-gradient(900px 640px at 50% -8%, rgba(23,120,135,.75), transparent 70%), radial-gradient(rgba(158,230,216,.1) 1.5px, transparent 1.6px) 0 0 / 28px 28px, #06222a; }
+.finale__layout { height: 100%; max-width: 1240px; margin: 0 auto; padding: 14px 28px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 28px; }
+
+.finale__copy .kicker { color: var(--mint); }
+.finale__copy h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 14px; }
+.finale__hint { max-width: 20em; color: #cdeeea; animation: hintPulse 2.4s ease-in-out infinite; }
+.finale__status { min-height: 1.7em; margin-top: 18px; font-weight: 800; color: var(--mint); }
+.finale__skip { margin-top: 14px; padding: 9px 18px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: var(--white); font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.finale__skip:hover { border-color: var(--mint); }
+.finale__skip[hidden] { display: none; }
+.finale.is-playing .finale__hint, .finale.is-done .finale__hint { display: none; }
+
+.finale__tooth { --th: min(calc(100vh - var(--nav-h) - 52px), 700px); --th: min(calc(100svh - var(--nav-h) - 52px), 700px); position: relative; height: var(--th); aspect-ratio: 600 / 760; }
+.tooth { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 30px 34px rgba(0,0,0,.55)); animation: toothBob 6s ease-in-out infinite; }
+.finale.is-done .tooth, .finale.is-done .enamel { filter: none; animation: none; }
+.cav-ring { transform-origin: 300px 112px; animation: ring 1.8s ease-out infinite; }
+.cav-glow, .cav-ring, .cav-sick { transition: opacity 1s; }
+.cav-glow { opacity: 0; transform-origin: 300px 112px; }
+.is-healed .cav-glow { opacity: 1; animation: glowPulse 1.6s ease-in-out infinite; }
+.is-healed .cav-ring { opacity: 0; animation: none; }
+.heal-spark { fill: var(--white); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.is-healed .heal-spark { animation: twinkle 2.2s ease-in-out infinite; }
+.is-healed .enamel { filter: drop-shadow(0 0 12px rgba(158,230,216,.9)); }
+
+/* The tool kit */
+.kit { display: grid; gap: 14px; justify-self: end; width: min(100%, 230px); }
+.kit__tool { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; text-align: left; font: inherit; color: var(--white); cursor: pointer; border: 1px solid rgba(158,230,216,.3); border-radius: 18px; background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.04)); box-shadow: 0 6px 0 #03161b, 0 20px 30px -14px rgba(0,0,0,.6); transition: transform .3s, border-color .3s, background .3s, box-shadow .3s; }
+.kit__tool:hover:not(:disabled) { transform: translateY(-4px); border-color: var(--mint); }
+.kit__tool:disabled { cursor: default; }
+.kit__icon { flex: none; width: 56px; height: 56px; display: grid; place-items: center; }
+.kit__icon svg { width: 18px; height: 72px; rotate: 40deg; filter: drop-shadow(4px 6px 4px rgba(0,0,0,.5)); }
+.kit__label { font-weight: 800; line-height: 1.25; }
+.kit__label small { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+.finale:not(.is-playing):not(.is-done) .kit__tool { animation: nudge 2.4s ease-in-out infinite; }
+.finale:not(.is-playing):not(.is-done) .kit__tool:nth-child(2) { animation-delay: .25s; }
+.finale:not(.is-playing):not(.is-done) .kit__tool:nth-child(3) { animation-delay: .5s; }
+.finale:not(.is-playing):not(.is-done) .kit__tool:nth-child(4) { animation-delay: .75s; }
+.kit__tool.is-active { border-color: var(--mint); background: rgba(158,230,216,.22); box-shadow: 0 6px 0 var(--teal), 0 0 34px -4px rgba(158,230,216,.7); }
+.kit__tool.is-done::after { content: '✓'; margin-left: auto; font-weight: 800; color: var(--mint); }
+.finale.is-done .kit, .finale.is-done .finale__copy { pointer-events: none; }
+
+/* The cavity opens onto the photo */
+.portal { position: absolute; inset: 0; z-index: 3; visibility: hidden; opacity: 0; display: grid; place-items: center; overflow: hidden; perspective: 1400px; background: radial-gradient(circle at 50% 40%, #ffb866, #8a4a1c 32%, #1a0d06 78%); }
+.portal.is-on { visibility: visible; opacity: 1; transition: opacity .9s; }
+.portal__figure { position: relative; margin: 0; padding: 12px 12px 60px; background: #fffdf8; border-radius: 10px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.8); opacity: 0; }
+.portal__figure img { display: block; height: min(calc(100vh - var(--nav-h) - 160px), 760px); height: min(calc(100svh - var(--nav-h) - 160px), 760px); width: auto; max-width: min(84vw, 520px); object-fit: cover; border-radius: 4px; }
+.portal__figure figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: var(--hand); font-size: 2.1rem; line-height: 1; color: var(--ink); }
+
+body.in-finale .totop { opacity: 0; visibility: hidden; }
+.finale__scroll { position: absolute; z-index: 4; left: 50%; bottom: 26px; translate: -50% 0; opacity: 0; pointer-events: none; padding: 10px 22px; border-radius: 99px; background: rgba(6,34,42,.7); border: 1px solid rgba(158,230,216,.5); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--mint); }
+.finale__scroll span { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
+
+@keyframes hintPulse { 50% { opacity: .55; } }
+@keyframes toothBob { 50% { transform: translateY(-10px) rotate(.8deg); } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); border-color: var(--mint); } }
+@keyframes ring { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes glowPulse { 50% { transform: scale(1.18); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 920px) {
+  .stage { --S: clamp(150px, 40vw, 215px); max-width: 460px; }
+  .stage__chair { inset: 36% -10% 0 22%; }
+  .finale__layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; align-content: stretch; gap: 8px; padding: 8px 16px 14px; }
+  .finale__copy { text-align: center; }
+  .finale__copy h2 { font-size: 1.6rem; margin-bottom: 6px; }
+  .finale__copy .kicker { margin-bottom: 6px; }
+  .finale__status { margin-top: 6px; min-height: 1.4em; font-size: .9rem; }
+  .finale__skip { margin-top: 6px; }
+  .finale__tooth { --th: min(calc(100vh - var(--nav-h) - 270px), 440px); --th: min(calc(100svh - var(--nav-h) - 270px), 440px); min-height: 220px; }
+  .kit { grid-template-columns: repeat(4, 1fr); justify-self: stretch; width: 100%; max-width: 420px; gap: 8px; }
+  .kit__tool { flex-direction: column; gap: 4px; padding: 8px 4px 10px; text-align: center; }
+  .kit__icon { width: 44px; height: 44px; }
+  .kit__icon svg { width: 13px; height: 52px; }
+  .kit__label { font-size: .8rem; }
+  .kit__label small { display: none; }
+  .kit__tool.is-done::after { position: absolute; margin: 0; }
+  .kit__tool { position: relative; }
+  .kit__tool.is-done::after { top: 4px; right: 8px; font-size: .75rem; }
+  .finale__scroll { bottom: 18px; }
+  .portal__figure { padding: 9px 9px 52px; }
+  .portal__figure figcaption { font-size: 1.8rem; }
+}
+@media (max-height: 560px) and (min-width: 921px) {
+  .finale__copy h2 { font-size: 1.7rem; }
+}

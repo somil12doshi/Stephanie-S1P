@@ -78,6 +78,11 @@
   const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY;
 
   let m = {};
+  const hooks = { measure: [], render: [] };
+  window.tribute = {
+    onMeasure: (fn) => hooks.measure.push(fn),
+    onRender: (fn) => hooks.render.push(fn),
+  };
   let smooth = window.scrollY;
   let frame = 0;
   let last = 0;
@@ -97,6 +102,7 @@
       decos: decos.map((d) => pageTop(d.parentElement) + d.offsetTop + d.offsetHeight / 2),
       sections: sections.map(pageTop),
     };
+    hooks.measure.forEach((fn) => fn(m));
     schedule();
   }
 
@@ -143,6 +149,7 @@
     m.sections.forEach((top, i) => { if (top < y + m.vh * 0.4) active = i; });
     if (m.max - y < 4) active = sections.length - 1;
     navAnchors.forEach((a, i) => a.classList.toggle('is-active', i === active));
+    hooks.render.forEach((fn) => fn(y, m));
   }
 
   function tick(now) {
